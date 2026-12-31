@@ -1,0 +1,214 @@
+/* Variables de color: fáciles de ajustar más adelante */
+:root {
+  --azul-cielo-alto: #051329;
+  --azul-cielo-medio: #0e3466;
+  --azul-horizonte: #24619c;
+  --luz-amanecer-suave: #e08e6d;
+  --luz-amanecer-dorada: #f6bd60;
+  --texto-principal: #f4f7fb;
+  --texto-secundario: #d6e4f5;
+  --tarjeta-fondo: rgba(7, 22, 46, 0.58);
+  --tarjeta-borde: rgba(246, 189, 96, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--texto-principal);
+  background-color: var(--azul-cielo-alto);
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================
+   PAISAJE NATURAL DE FONDO
+   ========================================= */
+.paisaje-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    var(--azul-cielo-alto) 0%,
+    var(--azul-cielo-medio) 42%,
+    var(--azul-horizonte) 66%,
+    var(--luz-amanecer-suave) 81%,
+    var(--luz-amanecer-dorada) 88%,
+    #06162e 89%
+  );
+}
+
+/* Destellos sutiles en la parte alta del cielo azul */
+.estrellas {
+  position: absolute;
+  inset: 0;
+  height: 55%;
+  background-image:
+    radial-gradient(1.5px 1.5px at 15% 20%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 32% 12%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 68% 18%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 84% 28%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1px 1px at 50% 9%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 24% 38%, rgba(255, 255, 255, 0.45), transparent);
+}
+
+/* Resplandor del sol naciente o poniente en el horizonte */
+.sol-horizonte {
+  position: absolute;
+  left: 50%;
+  bottom: 11%;
+  transform: translateX(-50%);
+  width: min(340px, 75vw);
+  height: min(340px, 75vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 241, 208, 0.92) 0%,
+    rgba(246, 189, 96, 0.55) 35%,
+    rgba(224, 142, 109, 0.15) 65%,
+    transparent 75%
+  );
+  filter: blur(4px);
+}
+
+/* Silueta de montañas */
+.montanas {
+  position: absolute;
+  bottom: 11%;
+  left: 0;
+  width: 100%;
+  height: 24vh;
+  min-height: 120px;
+}
+
+/* Franja inferior de agua con reflejo cálido */
+.lago-reflejo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 11.5%;
+  background: linear-gradient(
+    180deg,
+    #092042 0%,
+    #051226 100%
+  );
+}
+
+.lago-reflejo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(220px, 50vw);
+  height: 100%;
+  background: radial-gradient(
+    ellipse at top,
+    rgba(246, 189, 96, 0.45) 0%,
+    rgba(224, 142, 109, 0.12) 55%,
+    transparent 80%
+  );
+}
+
+/* =========================================
+   TARJETA RESPONSIVA DEL MENSAJE
+   ========================================= */
+.contenedor {
+  width: 100%;
+  max-width: 740px;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.tarjeta-mensaje {
+  background: var(--tarjeta-fondo);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--tarjeta-borde);
+  border-radius: 20px;
+  padding: clamp(1.6rem, 5vw, 3.2rem);
+  box-shadow: 0 20px 50px rgba(2, 10, 24, 0.55);
+  animation: aparecer 1.1s ease-out;
+}
+
+.etiqueta-fecha {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--luz-amanecer-dorada);
+  margin-bottom: 0.75rem;
+}
+
+.titulo {
+  font-family: 'Lora', Georgia, serif;
+  /* Tamaño fluido: se ajusta suavemente entre celular (1.75rem) y PC (2.6rem) */
+  font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+  line-height: 1.25;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.separador {
+  width: 72px;
+  height: 3px;
+  margin: 1.35rem 0 1.6rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--luz-amanecer-dorada), var(--luz-amanecer-suave));
+}
+
+.cuerpo-texto p {
+  font-size: clamp(1rem, 2.2vw, 1.12rem);
+  line-height: 1.8;
+  color: var(--texto-secundario);
+  margin-bottom: 1.25rem;
+}
+
+.frase-destacada {
+  margin: 1.6rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--luz-amanecer-dorada);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0 12px 12px 0;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.02rem, 2.3vw, 1.15rem);
+  line-height: 1.65;
+  color: #fff6e5;
+}
+
+.firma {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.98rem;
+  color: var(--texto-secundario);
+}
+
+.firma strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.2rem;
+  color: var(--luz-amanecer-dorada);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

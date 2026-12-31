@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Esta línea hace que la página se adapte perfectamente al celular y al computador -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mensaje de Fin de Año</title>
+
+  <!-- Tipografías elegantes con respaldo automático si no hay internet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- Conexión con tu archivo de estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- FONDO DE PAISAJE NATURAL (Cielo azul, sol en el horizonte, montañas y agua) -->
+  <div class="paisaje-fondo" aria-hidden="true">
+    <div class="estrellas"></div>
+    <div class="sol-horizonte"></div>
+    <svg class="montanas" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <!-- Cordillera lejana -->
+      <path fill="#0d2b52" fill-opacity="0.85" d="M0,192L120,176C240,160,480,128,720,138.7C960,149,1200,203,1320,229.3L1440,256L1440,320L0,320Z"></path>
+      <!-- Cordillera cercana -->
+      <path fill="#071933" d="M0,224L90,213.3C180,203,360,181,540,186.7C720,192,900,224,1080,224C1260,224,1350,192,1395,176L1440,160L1440,320L0,320Z"></path>
+    </svg>
+    <div class="lago-reflejo"></div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="contenedor">
+    <article class="tarjeta-mensaje">
+
+      <!-- =========================================================
+           1. FECHA O ETIQUETA SUPERIOR (Edita el texto entre > y <)
+           ========================================================= -->
+      <span class="etiqueta-fecha">31 de diciembre de 2026 • Nuevo Comienzo</span>
+
+      <!-- =========================================================
+           2. TÍTULO PRINCIPAL DE TU MENSAJE
+           ========================================================= -->
+      <h1 class="titulo">Un nuevo amanecer para este 2027</h1>
+
+      <div class="separador"></div>
+
+      <!-- =========================================================
+           3. CUERPO DE TU MENSAJE DE FIN DE AÑO
+           Escribe tus párrafos dentro de cada etiqueta <p> ... </p>.
+           Si necesitas más párrafos, copia y pega una línea <p>...</p>.
+           ========================================================= -->
+      <section class="cuerpo-texto">
+        <p>
+          Aquí puedes comenzar a redactar tu reflexión de fin de año. Este espacio
+          está diseñado para leerse con calma tanto desde la pantalla de un celular
+          como en un computador.
+        </p>
+
+        <p>
+          Puedes contar lo que más valoraste de estos meses, los aprendizajes que
+          deja el camino recorrido y los deseos que llevas hacia el horizonte que
+          empieza.
+        </p>
+
+        <!-- Bloque opcional para destacar una frase, deseo o pensamiento breve -->
+        <blockquote class="frase-destacada">
+          “Que cada día del año que comienza traiga claridad, serenidad y nuevos paisajes por descubrir.”
+        </blockquote>
+
+        <p>
+          Escribe aquí tu párrafo de cierre con tus mejores deseos para quienes
+          lean esta página.
+        </p>
+      </section>
+
+      <!-- =========================================================
+           4. FIRMA O DESPEDIDA FINAL
+           ========================================================= -->
+      <footer class="firma">
+        <p>Con mis mejores deseos,</p>
+        <strong>Tu Nombre Aquí</strong>
+      </footer>
+
+    </article>
+  </main>
+
+</body>
+</html>
