@@ -53,10 +53,7 @@
     </article>
 
     <!-- =========================================================
-         SECCIÓN 2: ÁLBUM DE AMANECERES Y ATARDECERES
-         Cambia cada atributo src="..." por:
-         - Una foto tuya en la carpeta fotos: src="fotos/amanecer1.jpg"
-         - O un enlace de internet: src="https://ejemplo.com/paisaje.jpg"
+         SECCIÓN 2: ÁLBUM DE AMANECERES, ATARDECERES Y 4 VIDEOS
          ========================================================= -->
     <section class="album-seccion" aria-labelledby="titulo-album">
       <header class="album-encabezado">
@@ -123,30 +120,129 @@
           <figcaption class="foto-pie">La calma de un nuevo día</figcaption>
         </figure>
 
+        <!-- VIDEO 1 -->
+        <figure class="foto-card es-video" data-caption="Amanecer en movimiento">
+          <div class="foto-marco">
+            <video
+              src="fotos/video1.mp4"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              onerror="this.parentElement.classList.add('sin-imagen')"
+            ></video>
+            <span class="badge-video">&#9654; Video 1</span>
+            <span class="aviso-foto">Coloca aquí tu video:<br><code>fotos/video1.mp4</code><br>o pega un enlace .mp4</span>
+          </div>
+          <figcaption class="foto-pie">Amanecer en movimiento</figcaption>
+        </figure>
+
+        <!-- VIDEO 2 -->
+        <figure class="foto-card es-video" data-caption="Reflejos del atardecer">
+          <div class="foto-marco">
+            <video
+              src="fotos/video2.mp4"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              onerror="this.parentElement.classList.add('sin-imagen')"
+            ></video>
+            <span class="badge-video">&#9654; Video 2</span>
+            <span class="aviso-foto">Coloca aquí tu video:<br><code>fotos/video2.mp4</code><br>o pega un enlace .mp4</span>
+          </div>
+          <figcaption class="foto-pie">Reflejos del atardecer</figcaption>
+        </figure>
+
+        <!-- VIDEO 3 -->
+        <figure class="foto-card es-video" data-caption="Brisa bajo el cielo azul">
+          <div class="foto-marco">
+            <video
+              src="fotos/video3.mp4"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              onerror="this.parentElement.classList.add('sin-imagen')"
+            ></video>
+            <span class="badge-video">&#9654; Video 3</span>
+            <span class="aviso-foto">Coloca aquí tu video:<br><code>fotos/video3.mp4</code><br>o pega un enlace .mp4</span>
+          </div>
+          <figcaption class="foto-pie">Brisa bajo el cielo azul</figcaption>
+        </figure>
+
+        <!-- VIDEO 4 -->
+        <figure class="foto-card es-video" data-caption="Luz hacia el nuevo año">
+          <div class="foto-marco">
+            <video
+              src="fotos/video4.mp4"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              onerror="this.parentElement.classList.add('sin-imagen')"
+            ></video>
+            <span class="badge-video">&#9654; Video 4</span>
+            <span class="aviso-foto">Coloca aquí tu video:<br><code>fotos/video4.mp4</code><br>o pega un enlace .mp4</span>
+          </div>
+          <figcaption class="foto-pie">Luz hacia el nuevo año</figcaption>
+        </figure>
+
       </div>
     </section>
 
   </main>
 
-  <!-- VISOR EN PANTALLA COMPLETA AL HACER CLIC EN UNA FOTO -->
+  <!-- VISOR EN PANTALLA COMPLETA PARA FOTOS Y VIDEOS -->
   <div class="visor-modal" id="visorModal" aria-hidden="true">
-    <button class="visor-cerrar" id="visorCerrar" aria-label="Cerrar imagen">&times;</button>
+    <button class="visor-cerrar" id="visorCerrar" aria-label="Cerrar">&times;</button>
     <img class="visor-imagen" id="visorImagen" src="" alt="" />
+    <video class="visor-video" id="visorVideo" controls playsinline></video>
     <p class="visor-texto" id="visorTexto"></p>
   </div>
 
   <script>
     const modal = document.getElementById('visorModal');
     const modalImg = document.getElementById('visorImagen');
+    const modalVideo = document.getElementById('visorVideo');
     const modalTexto = document.getElementById('visorTexto');
     const btnCerrar = document.getElementById('visorCerrar');
 
     document.querySelectorAll('.foto-card').forEach((card) => {
+      const previewVideo = card.querySelector('video');
+
+      if (previewVideo) {
+        card.addEventListener('mouseenter', () => {
+          if (!card.querySelector('.sin-imagen')) previewVideo.play().catch(() => {});
+        });
+        card.addEventListener('mouseleave', () => {
+          previewVideo.pause();
+        });
+      }
+
       card.addEventListener('click', () => {
-        const img = card.querySelector('img');
-        if (!img || card.querySelector('.sin-imagen')) return;
-        modalImg.src = img.src;
-        modalImg.alt = img.alt;
+        if (card.querySelector('.sin-imagen')) return;
+
+        if (card.classList.contains('es-video') && previewVideo) {
+          modalImg.style.display = 'none';
+          modalImg.removeAttribute('src');
+
+          modalVideo.style.display = 'block';
+          modalVideo.src = previewVideo.currentSrc || previewVideo.src;
+          modalVideo.play().catch(() => {});
+        } else {
+          const img = card.querySelector('img');
+          if (!img) return;
+
+          modalVideo.pause();
+          modalVideo.style.display = 'none';
+          modalVideo.removeAttribute('src');
+
+          modalImg.style.display = 'block';
+          modalImg.src = img.src;
+          modalImg.alt = img.alt;
+        }
+
         modalTexto.textContent = card.dataset.caption || '';
         modal.classList.add('activo');
         modal.setAttribute('aria-hidden', 'false');
@@ -156,6 +252,8 @@
     const cerrarVisor = () => {
       modal.classList.remove('activo');
       modal.setAttribute('aria-hidden', 'true');
+      modalVideo.pause();
+      modalVideo.currentTime = 0;
     };
 
     btnCerrar.addEventListener('click', cerrarVisor);
