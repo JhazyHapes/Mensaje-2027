@@ -27,6 +27,10 @@ body {
   align-items: center;
 }
 
+body.lazo-cerrado {
+  overflow: hidden;
+}
+
 /* =========================================
    PAISAJE NATURAL DE FONDO
    ========================================= */
@@ -111,6 +115,152 @@ body {
 }
 
 /* =========================================
+   ENVOLTORIO Y ANIMACIÓN DE LAZO AZUL
+   ========================================= */
+.envoltorio-lazo {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+}
+
+.velo-azul {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(14, 52, 102, 0.72) 0%, rgba(4, 14, 34, 0.92) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: opacity 0.95s ease 0.2s;
+}
+
+/* Cintas de satén azul que cruzan la pantalla */
+.cinta-vertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(28px, 5vw, 44px);
+  background: linear-gradient(90deg, #0c357a 0%, #2575fc 48%, #68b5ff 52%, #0c357a 100%);
+  border-left: 1.5px solid rgba(246, 189, 96, 0.65);
+  border-right: 1.5px solid rgba(246, 189, 96, 0.65);
+  box-shadow: 0 0 25px rgba(37, 117, 252, 0.55);
+  transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease 0.2s;
+}
+
+.cinta-izq {
+  right: 50%;
+}
+
+.cinta-der {
+  left: 50%;
+}
+
+.cinta-horizontal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(28px, 5vw, 44px);
+  background: linear-gradient(180deg, #0c357a 0%, #2575fc 48%, #68b5ff 52%, #0c357a 100%);
+  border-top: 1.5px solid rgba(246, 189, 96, 0.65);
+  border-bottom: 1.5px solid rgba(246, 189, 96, 0.65);
+  box-shadow: 0 0 25px rgba(37, 117, 252, 0.55);
+  transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease 0.2s;
+}
+
+.cinta-sup {
+  bottom: 50%;
+}
+
+.cinta-inf {
+  top: 50%;
+}
+
+/* Centro con el moño azul y llamada a la acción */
+.centro-lazo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.55s ease;
+}
+
+.mono-azul-svg {
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.65));
+  animation: latidoLazo 2.6s ease-in-out infinite;
+}
+
+.envoltorio-lazo:hover .mono-azul-svg {
+  transform: scale(1.06);
+}
+
+.etiqueta-abrir {
+  margin-top: 0.65rem;
+  background: rgba(6, 20, 44, 0.84);
+  border: 1px solid rgba(104, 181, 255, 0.55);
+  padding: 0.8rem 1.45rem;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+}
+
+.etiqueta-anio {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--luz-amanecer-dorada);
+  margin-bottom: 0.2rem;
+}
+
+.texto-instruccion {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(1rem, 2.5vw, 1.16rem);
+  color: #ffffff;
+}
+
+/* Estado cuando el usuario hace clic para abrir el lazo */
+.envoltorio-lazo.abriendo {
+  pointer-events: none;
+}
+
+.envoltorio-lazo.abriendo .centro-lazo {
+  transform: scale(1.38) rotate(-6deg);
+  opacity: 0;
+}
+
+.envoltorio-lazo.abriendo .cinta-izq {
+  transform: translateX(-60vw);
+  opacity: 0;
+}
+
+.envoltorio-lazo.abriendo .cinta-der {
+  transform: translateX(60vw);
+  opacity: 0;
+}
+
+.envoltorio-lazo.abriendo .cinta-sup {
+  transform: translateY(-60vh);
+  opacity: 0;
+}
+
+.envoltorio-lazo.abriendo .cinta-inf {
+  transform: translateY(60vh);
+  opacity: 0;
+}
+
+.envoltorio-lazo.abriendo .velo-azul {
+  opacity: 0;
+}
+
+/* =========================================
    CONTENEDOR Y TARJETA DEL MENSAJE
    ========================================= */
 .contenedor {
@@ -120,6 +270,15 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
+}
+
+.contenido-oculto {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+}
+
+.contenido-visible {
+  animation: revelarRegalo 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
 }
 
 .tarjeta-mensaje {
@@ -133,7 +292,6 @@ body {
   border-radius: 20px;
   padding: clamp(1.6rem, 5vw, 3rem);
   box-shadow: 0 20px 50px rgba(2, 10, 24, 0.55);
-  animation: aparecer 1s ease-out;
 }
 
 .etiqueta-fecha {
@@ -195,7 +353,6 @@ body {
   border-radius: 20px;
   padding: clamp(1.5rem, 4vw, 2.5rem);
   box-shadow: 0 20px 50px rgba(2, 10, 24, 0.55);
-  animation: aparecer 1.2s ease-out;
 }
 
 .album-encabezado {
@@ -260,7 +417,6 @@ body {
   transform: scale(1.05);
 }
 
-/* Etiqueta flotante para identificar la tarjeta de video */
 .badge-video {
   position: absolute;
   top: 0.65rem;
@@ -358,13 +514,22 @@ body {
   text-align: center;
 }
 
-@keyframes aparecer {
+@keyframes latidoLazo {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes revelarRegalo {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(24px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }

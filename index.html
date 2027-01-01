@@ -11,7 +11,7 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="lazo-cerrado">
 
   <!-- FONDO DE PAISAJE NATURAL (Cielo azul y luz de amanecer/atardecer) -->
   <div class="paisaje-fondo" aria-hidden="true">
@@ -24,11 +24,70 @@
     <div class="lago-reflejo"></div>
   </div>
 
-  <main class="contenedor">
+  <!-- =========================================================
+       PANTALLA INICIAL CON ANIMACIÓN DE LAZO AZUL
+       ========================================================= -->
+  <div id="pantallaLazo" class="envoltorio-lazo" role="button" tabindex="0" aria-label="Toca el lazo azul para abrir tu mensaje de Año Nuevo">
+    <div class="velo-azul"></div>
 
-    <!-- =========================================================
-         SECCIÓN 1: MENSAJE DE FIN DE AÑO
-         ========================================================= -->
+    <!-- Cintas verticales (se abren a izquierda y derecha) -->
+    <div class="cinta-vertical cinta-izq"></div>
+    <div class="cinta-vertical cinta-der"></div>
+
+    <!-- Cintas horizontales (se abren hacia arriba y abajo) -->
+    <div class="cinta-horizontal cinta-sup"></div>
+    <div class="cinta-horizontal cinta-inf"></div>
+
+    <!-- Moño / Lazo azul central interactivo -->
+    <div class="centro-lazo">
+      <svg class="mono-azul-svg" viewBox="0 0 260 210" width="235" height="190" aria-hidden="true">
+        <defs>
+          <linearGradient id="saténAzulClaro" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7cc6fe" />
+            <stop offset="50%" stop-color="#2575fc" />
+            <stop offset="100%" stop-color="#0d3b8e" />
+          </linearGradient>
+          <linearGradient id="saténAzulOscuro" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0a2e6e" />
+            <stop offset="55%" stop-color="#1d63dc" />
+            <stop offset="100%" stop-color="#60b2ff" />
+          </linearGradient>
+          <linearGradient id="bordeDorado" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f6bd60" />
+            <stop offset="50%" stop-color="#fff1d0" />
+            <stop offset="100%" stop-color="#f6bd60" />
+          </linearGradient>
+        </defs>
+
+        <!-- Colas inferiores del lazo -->
+        <path d="M118 104 L62 192 L92 178 L108 198 L128 112 Z" fill="url(#saténAzulOscuro)" stroke="url(#bordeDorado)" stroke-width="2" stroke-linejoin="round" />
+        <path d="M142 104 L198 192 L168 178 L152 198 L132 112 Z" fill="url(#saténAzulOscuro)" stroke="url(#bordeDorado)" stroke-width="2" stroke-linejoin="round" />
+
+        <!-- Oreja izquierda del lazo -->
+        <path d="M122 96 C78 32, 16 42, 22 96 C26 136, 82 126, 122 104 Z" fill="url(#saténAzulClaro)" stroke="url(#bordeDorado)" stroke-width="2.4" />
+        <path d="M115 98 C84 62, 48 68, 50 96 C52 115, 84 112, 115 102 Z" fill="#09265c" opacity="0.45" />
+
+        <!-- Oreja derecha del lazo -->
+        <path d="M138 96 C182 32, 244 42, 238 96 C234 136, 178 126, 138 104 Z" fill="url(#saténAzulClaro)" stroke="url(#bordeDorado)" stroke-width="2.4" />
+        <path d="M145 98 C176 62, 212 68, 210 96 C208 115, 176 112, 145 102 Z" fill="#09265c" opacity="0.45" />
+
+        <!-- Nudo central -->
+        <rect x="112" y="80" width="36" height="38" rx="12" fill="url(#saténAzulClaro)" stroke="url(#bordeDorado)" stroke-width="2.6" />
+      </svg>
+
+      <div class="etiqueta-abrir">
+        <span class="etiqueta-anio">✨ Un detalle para ti • 2027 ✨</span>
+        <p class="texto-instruccion">Toca el lazo para abrir tu mensaje</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL (OCULTO HASTA ABRIR EL LAZO)
+       ========================================================= -->
+  <main id="contenidoPrincipal" class="contenedor contenido-oculto">
+
+    <!-- SECCIÓN 1: MENSAJE DE FIN DE AÑO -->
     <article class="tarjeta-mensaje">
       <span class="etiqueta-fecha">01 DE ENERO • AÑO NUEVO</span>
       <h1 class="titulo">Un nuevo horizonte para este 2027</h1>
@@ -42,20 +101,18 @@
           valor que guardan los enigmas y retos del camino. Deja atrás las sombras
           del pasado y las medias tintas: abre las puertas con fervor para
           abrazarlo todo, con el entusiasmo vivo de recibir la prosperidad, la
-          luz y los grandes momentos que este 2027 guarda para ti y tu familia
+          luz y los grandes momentos que este 2027 guardan para ti y tu familia
           bajo el amoroso cuidado y cobijo del Padre y de la Madre Celestiales.
         </p>
       </section>
 
       <footer class="firma">
         <p>Con los mejores deseos para este año,</p>
-        <strong>J.S</strong>
+        <strong>S</strong>
       </footer>
     </article>
 
-    <!-- =========================================================
-         SECCIÓN 2: ÁLBUM DE AMANECERES, ATARDECERES Y 4 VIDEOS
-         ========================================================= -->
+    <!-- SECCIÓN 2: ÁLBUM DE AMANECERES, ATARDECERES Y 4 VIDEOS -->
     <section class="album-seccion" aria-labelledby="titulo-album">
       <header class="album-encabezado">
         <span class="etiqueta-fecha">Galería Natural</span>
@@ -203,6 +260,38 @@
   </div>
 
   <script>
+    // =========================================================
+    // ANIMACIÓN DE APERTURA DEL LAZO AZUL
+    // =========================================================
+    const pantallaLazo = document.getElementById('pantallaLazo');
+    const contenidoPrincipal = document.getElementById('contenidoPrincipal');
+    let lazoAbierto = false;
+
+    const abrirRegalo = () => {
+      if (lazoAbierto) return;
+      lazoAbierto = true;
+
+      pantallaLazo.classList.add('abriendo');
+      document.body.classList.remove('lazo-cerrado');
+      contenidoPrincipal.classList.remove('contenido-oculto');
+      contenidoPrincipal.classList.add('contenido-visible');
+
+      setTimeout(() => {
+        pantallaLazo.style.display = 'none';
+      }, 1150);
+    };
+
+    pantallaLazo.addEventListener('click', abrirRegalo);
+    pantallaLazo.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        abrirRegalo();
+      }
+    });
+
+    // =========================================================
+    // VISOR EN PANTALLA COMPLETA DEL ÁLBUM
+    // =========================================================
     const modal = document.getElementById('visorModal');
     const modalImg = document.getElementById('visorImagen');
     const modalVideo = document.getElementById('visorVideo');
